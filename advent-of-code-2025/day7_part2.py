@@ -1,3 +1,5 @@
+from collections import deque
+
 def split_rec(grid, position_tachyom, sum_of_splits):
 
 
@@ -51,10 +53,49 @@ def graph_representation(grid, start):
 #                 visited.add(neighbour)
 #     return distinct_paths
 
+# Count distinct paths using topological order (O(E + N))
+def count_distinct_paths(graph, start_position, end_position):
+    q = deque()
+    # Count incomming edges for each node
+    indegree = {}
+    
+    print(graph.values())
+    for connections in graph.values():
+        for connection in connections:
+
+            if connection in indegree.keys():
+                indegree[connection] += 1
+            else:
+                indegree[connection] = 1
+    print(indegree)
 
 
+    for i in graph.keys():
+        if i not in indegree.keys():
+            q.append(i)
+    topological_order = []
+    while q:
+        node = q.popleft()
+        topological_order.append(node)
 
-with open("pass.txt", 'r') as f:
+        for neighbour in graph[node]:
+            indegree[neighbour] -= 1
+            if indegree[neighbour] == 0:
+                q.append(neighbour)
+    ways_to_traverse = {}
+    for x in graph.keys():
+        ways_to_traverse[x] = 0
+
+    ways_to_traverse[start_position] = 1
+
+    # Traverse in topological order
+    for node in topological_order:
+        for neighbour in graph[node]:
+            ways_to_traverse[neighbour] += ways_to_traverse[node]
+    
+    return ways_to_traverse[end_position]
+
+with open("input.txt", 'r') as f:
     grid = []
     for line in f:
         grid.append(list(line.strip()))
