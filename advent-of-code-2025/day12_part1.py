@@ -26,5 +26,7 @@ with open("test_input.txt", 'r') as f:
             sizes[(line[0], idx)] = list(line[1].strip().replace(' ', ''))
             idx += 1
 
-#print(sizes)
-#print(grids)
+print(sizes)
+print(grids)
+
+# Idea is to process each size with each present and check how many can we fit in one box
