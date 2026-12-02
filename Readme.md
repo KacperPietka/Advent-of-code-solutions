@@ -1,0 +1,1 @@
+Here are my solutions for the advent of code 2025 and 2026!
