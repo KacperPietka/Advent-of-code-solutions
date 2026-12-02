@@ -24,8 +24,9 @@ def rearenge_input(input_file):
             for color in line:
                 counter[color] += 1
 
-        for color in counter:
-            rearenged_string += color * counter[color]
+    for color in counter:
+        rearenged_string += color * counter[color]
+        
     return rearenged_string
 
 new_string = rearenge_input("day2-test-input.txt")
