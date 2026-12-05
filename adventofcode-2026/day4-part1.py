@@ -22,12 +22,13 @@ def calculate_barcode_instructions(barcode: str) -> int:
     barcode = list(barcode)
 
     while r < len(barcode):
-        current_instruction = list(barcode[:r])
+        current_instruction = barcode[:r]
 
         intruction_pointer = 0
         minimum_instruction = True
 
         temp_barcode = barcode.copy()
+        
         for i in range(len(temp_barcode[r:])):
             if temp_barcode[i + r] == "?" and current_instruction[intruction_pointer] != "?":
                 temp_barcode[i + r] = current_instruction[intruction_pointer]
